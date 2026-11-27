@@ -1113,6 +1113,23 @@ if (form){
       budget: $('f-budget').value,
       details: detEl.value
     });
+        /* email a copy to Moiz via FormSubmit (background only - no design change) */
+        try {
+                fetch('https://formsubmit.co/ajax/moizlateef.dev@gmail.com', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                          body: JSON.stringify({
+                                      _subject: 'New website enquiry from ' + nameEl.value.trim(),
+                                      name: nameEl.value.trim(),
+                                      email: ($('f-email').value || '').trim(),
+                                      website_type: $('f-type').value,
+                                      budget: $('f-budget').value,
+                                      message: detEl.value,
+                                      _template: 'table',
+                                      _captcha: 'false'
+                          })
+                }).catch(function(){});
+        } catch (err) {}
     var url = waLink(msg);
     var fbl = $('fb-link'); if (fbl) fbl.href = url;
     var fb = $('form-fallback'); if (fb) fb.classList.add('show');
