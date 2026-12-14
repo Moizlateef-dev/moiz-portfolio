@@ -489,7 +489,7 @@
     <div class="cards">
       <article class="card rv">
         <div class="no">№ 01</div>
-        <h3>Business Websites</h3>
+        <h3>Company Websites</h3>
         <p>A complete online home for your business — the site that makes a first-time visitor trust you in five seconds.</p>
         <ul>
           <li><span>◆</span>Up to 5 custom pages</li>
@@ -521,7 +521,7 @@
           <li><span>◆</span>Admin panel included</li>
           <li><span>◆</span>Built to grow with you</li>
         </ul>
-        <div class="from">FROM &nbsp;<b>$449</b></div>
+        <div class="from"><b>Custom quote</b></div>
         <a class="go" href="#contact">Discuss Your Build <span class="arrow-btn"><span class="arr a">↗</span><span class="arr b">↗</span></span></a>
       </article>
     </div>
@@ -731,10 +731,21 @@
   </div>
 </section>
 
+<!-- ================= ABOUT ================= -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <div class="sechead rv">
+      <div class="label">05 — About</div>
+      <h2>Hi, I'm <em>Moiz</em></h2>
+      <p class="note">I'm a web developer based in Taxila, Pakistan, building custom websites for local businesses — restaurants, bakeries, clinics and shops. No templates: every site is designed around your business, with the things customers actually use, like WhatsApp ordering, booking and maps. Your domain and hosting stay in your name, and you deal with me directly from first message to launch.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= FAQ ================= -->
 <section class="sec" id="faq">
   <div class="wrap">
-    <div class="label rv">05 — Questions, Answered Straight</div>
+    <div class="label rv">06 — Questions, Answered Straight</div>
     <div class="faq-grid">
       <div class="faq-col">
         <div class="qa rv">
@@ -743,7 +754,7 @@
         </div>
         <div class="qa rv">
           <button type="button" class="qa-q" aria-expanded="false">How do payments work from my country? <span class="pm">+</span></button>
-          <div class="qa-a"><p>A deposit starts the work, the balance is due at launch. Payment options are agreed up front — no surprises.</p></div>
+          <div class="qa-a"><p>A 50% deposit starts the work, and the balance is due at launch. Payment is made by Payoneer or bank transfer — the exact method is agreed in writing before we start, so there are no surprises.</p></div>
         </div>
         <div class="qa rv">
           <button type="button" class="qa-q" aria-expanded="false">Do I own my website and domain? <span class="pm">+</span></button>
@@ -771,7 +782,7 @@
 <!-- ================= CONTACT ================= -->
 <section class="sec" id="contact">
   <div class="wrap">
-    <div class="label rv">06 — Start Yours</div>
+    <div class="label rv">07 — Start Yours</div>
     <div class="contact-flex">
       <div class="call-panel rv">
         <h4>Book a Free 15-Min Call</h4>
@@ -796,7 +807,7 @@
           <div class="frow">
             <div class="field"><label for="f-type">Website Type</label>
               <select id="f-type">
-                <option selected>Business Website</option>
+                <option selected>Company Website</option>
                 <option>Online Store / E-Commerce</option>
                 <option>Custom Web Build</option>
                 <option>Landing Page</option>
@@ -805,7 +816,6 @@
             </div>
             <div class="field"><label for="f-budget">Budget</label>
               <select id="f-budget">
-                <option>Under $199</option>
                 <option>$199 – $449</option>
                 <option selected>$449 – $799</option>
                 <option>$799+</option>
@@ -1113,23 +1123,23 @@ if (form){
       budget: $('f-budget').value,
       details: detEl.value
     });
-        /* email a copy to Moiz via FormSubmit (background only - no design change) */
-        try {
-                fetch('https://formsubmit.co/ajax/moizlateef.dev@gmail.com', {
-                          method: 'POST',
-                          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                          body: JSON.stringify({
-                                      _subject: 'New website enquiry from ' + nameEl.value.trim(),
-                                      name: nameEl.value.trim(),
-                                      email: ($('f-email').value || '').trim(),
-                                      website_type: $('f-type').value,
-                                      budget: $('f-budget').value,
-                                      message: detEl.value,
-                                      _template: 'table',
-                                      _captcha: 'false'
-                          })
-                }).catch(function(){});
-        } catch (err) {}
+    /* email a copy to Moiz via FormSubmit (background only - no design change) */
+    try {
+      fetch('https://formsubmit.co/ajax/moizlateef.dev@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New website enquiry from ' + nameEl.value.trim(),
+          name: nameEl.value.trim(),
+          email: ($('f-email').value || '').trim(),
+          website_type: $('f-type').value,
+          budget: $('f-budget').value,
+          message: detEl.value,
+          _template: 'table',
+          _captcha: 'false'
+        })
+      }).catch(function(){});
+    } catch (err) {}
     var url = waLink(msg);
     var fbl = $('fb-link'); if (fbl) fbl.href = url;
     var fb = $('form-fallback'); if (fb) fb.classList.add('show');
