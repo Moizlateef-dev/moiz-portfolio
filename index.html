@@ -143,6 +143,20 @@
 
   /* ================= SECTION HEADS ================= */
   .sec{ padding:76px 0 0; }
+  /* ABOUT */
+  .about-card{ position:relative; margin-top:26px; padding:38px 40px; background:linear-gradient(135deg,var(--panel2),var(--panel) 55%); border:1px solid var(--line-soft); border-radius:18px; overflow:hidden; transition:transform .45s var(--ease),border-color .45s ease,box-shadow .45s ease; }
+  .about-card::before{ content:""; position:absolute; inset:0; background:radial-gradient(520px 240px at 12% 0%,rgba(198,161,91,.16),transparent 65%); pointer-events:none; }
+  .about-card:hover{ transform:translateY(-5px); border-color:var(--gold); box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 34px rgba(198,161,91,.22); }
+  .about-flex{ position:relative; display:flex; gap:30px; align-items:flex-start; }
+  .about-mono{ flex:0 0 auto; width:96px; height:96px; border-radius:50%; border:1.5px solid var(--gold); display:flex; align-items:center; justify-content:center; font-family:var(--serif); font-style:italic; font-size:34px; color:var(--gold-hi); background:radial-gradient(circle at 35% 30%,rgba(233,207,143,.18),transparent 70%); box-shadow:0 0 26px rgba(198,161,91,.25); transition:transform .45s var(--ease),box-shadow .45s ease; }
+  .about-card:hover .about-mono{ transform:scale(1.06) rotate(-3deg); box-shadow:0 0 40px rgba(198,161,91,.45); }
+  .about-txt p{ color:var(--warm); font-size:16.5px; line-height:1.75; max-width:760px; }
+  .about-txt p b{ color:var(--gold-hi); font-weight:600; }
+  .about-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .about-chips span{ font-family:var(--mono); font-size:11.5px; letter-spacing:2px; text-transform:uppercase; color:var(--gold-hi); border:1px solid var(--line-soft); border-radius:999px; padding:7px 14px; transition:transform .35s var(--ease),border-color .35s ease,background .35s ease,color .35s ease; }
+  .about-chips span:hover{ transform:translateY(-3px); border-color:var(--gold); background:rgba(198,161,91,.14); color:#fff; }
+  @media (max-width:640px){ .about-card{ padding:28px 22px; } .about-flex{ flex-direction:column; gap:18px; } }
+
   .sechead h2{ font-family:var(--disp); font-weight:900; font-size:clamp(28px,3.6vw,40px); text-transform:uppercase; letter-spacing:-.5px; margin-top:12px; line-height:1.12; }
   .sechead h2 em{ font-family:var(--serif); font-style:italic; text-transform:none; color:var(--gold-hi); font-weight:600; }
   .sechead .note{ color:var(--muted); font-size:15.5px; margin-top:9px; max-width:760px; }
@@ -737,7 +751,15 @@
     <div class="sechead rv">
       <div class="label">05 — About</div>
       <h2>Hi, I'm <em>Moiz</em></h2>
-      <p class="note">I'm a web developer based in Taxila, Pakistan, building custom websites for local businesses — restaurants, bakeries, clinics and shops. No templates: every site is designed around your business, with the things customers actually use, like WhatsApp ordering, booking and maps. Your domain and hosting stay in your name, and you deal with me directly from first message to launch.</p>
+    </div>
+    <div class="about-card rv">
+      <div class="about-flex">
+        <div class="about-mono" aria-hidden="true">ML</div>
+        <div class="about-txt">
+          <p>I'm a <b>web developer based in Taxila, Pakistan</b>, building custom websites for local businesses — restaurants, bakeries, clinics and shops. No templates: every site is designed around your business, with the things customers actually use, like <b>WhatsApp ordering, booking and maps</b>. Your domain and hosting stay in your name, and you deal with me directly from first message to launch.</p>
+          <div class="about-chips"><span>Custom Design</span><span>WhatsApp Ordering</span><span>Online Booking</span><span>Mobile-First</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
