@@ -1147,8 +1147,9 @@ if (form){
     });
     /* email a copy to Moiz via FormSubmit (background only - no design change) */
     try {
-      fetch('https://formsubmit.co/ajax/moizlateef.dev@gmail.com', {
+      fetch('https://formsubmit.co/ajax/c7f5dc5027b23dd6fb375991da675329', {
         method: 'POST',
+        keepalive: true,
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
           _subject: 'New website enquiry from ' + nameEl.value.trim(),
@@ -1160,7 +1161,8 @@ if (form){
           _template: 'table',
           _captcha: 'false'
         })
-      }).catch(function(){});
+      }).then(function(r){ if (!r.ok) console.warn('FormSubmit email copy failed:', r.status); })
+        .catch(function(err){ console.warn('FormSubmit email copy failed:', err); });
     } catch (err) {}
     var url = waLink(msg);
     var fbl = $('fb-link'); if (fbl) fbl.href = url;
