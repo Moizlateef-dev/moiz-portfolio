@@ -242,6 +242,14 @@
   .vis-ark .cap{ position:absolute; left:0; right:0; bottom:24px; text-align:center; color:#F5F3EE; }
   .vis-ark .nm{ font-family:var(--serif); font-size:46px; letter-spacing:16px; line-height:1; text-shadow:0 2px 18px rgba(0,0,0,.6); }
   .vis-ark .sub2{ font-family:var(--mono); font-size:10px; letter-spacing:4px; color:#E0BA3D; margin-top:7px; }
+  .vis-forge{ background:#0A0A0A; border:1px solid #2A2A2D; }
+  .vis-forge img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:transform .8s var(--ease); }
+  .block:hover .vis-forge img{ transform:scale(1.045); }
+  .vis-forge .shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,10,10,.05) 35%, rgba(10,10,10,.85) 100%); }
+  .vis-forge .frame{ position:absolute; inset:14px; border:1px solid rgba(255,106,0,.55); pointer-events:none; }
+  .vis-forge .cap{ position:absolute; left:0; right:0; bottom:24px; text-align:center; color:#F5F3EE; }
+  .vis-forge .nm{ font-family:var(--serif); font-size:42px; letter-spacing:12px; line-height:1; text-shadow:0 2px 18px rgba(0,0,0,.6); }
+  .vis-forge .sub2{ font-family:var(--mono); font-size:10px; letter-spacing:4px; color:#FF6A00; margin-top:7px; }
 
   /* ================= CURRENCY TOGGLE ================= */
   .currency-bar{ margin-top:26px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
@@ -601,6 +609,27 @@
     <div class="sep" aria-hidden="true"><span class="line"></span><span class="dia sm"></span><span class="dia"></span><span class="dia sm"></span><span class="line"></span></div>
 
     <article class="block rv">
+      <div class="vis vis-ark" aria-hidden="true">
+        <img src="images/ark-hero.jpg" alt="" loading="lazy">
+        <div class="shade"></div>
+        <div class="frame"></div>
+        <div class="cap"><div class="nm">ARK</div><div class="sub2">CONSTRUCTION — BUILT TO LAST</div></div>
+      </div>
+      <div class="txt">
+        <div class="cat">№ 01 — Construction · Residential &amp; Commercial</div>
+        <h3>Ark</h3>
+        <p class="pitch">A construction company presented like a <em>monument</em> — dark, calm, and impossible to mistake for a contractor's flyer.</p>
+        <p class="detail">Cinematic hero, film-grain texture, filterable project portfolio with lightbox galleries, per-square-foot service rates, and a quote form that lands straight on WhatsApp.</p>
+        <div class="chips"><span>Project Portfolio &amp; Lightbox</span><span>Rates per Sq Ft</span><span>WhatsApp Quote Form</span></div>
+        <div class="visit">
+          <a class="btn sm" href="https://ark07.pages.dev/" target="_blank" rel="noopener">Visit Live Site</a>
+          <a class="arrow-btn sm" href="https://ark07.pages.dev/" target="_blank" rel="noopener" aria-label="Visit the Ark live site"><span class="arr a">↗</span><span class="arr b">↗</span></a>
+          <a class="url" href="https://ark07.pages.dev/" target="_blank" rel="noopener">ark07.pages.dev</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="block rv">
       <div class="vis vis-forno" aria-hidden="true">
         <div class="inner">
           <div class="nm">FORNO</div>
@@ -613,7 +642,7 @@
         </div>
       </div>
       <div class="txt">
-        <div class="cat">№ 01 — Restaurant · Fine Dining</div>
+        <div class="cat">№ 02 — Restaurant · Fine Dining</div>
         <h3>Forno</h3>
         <p class="pitch">A night-theme fine-dining site where the menu reads like a <em>love letter</em> — and booking a table takes two taps.</p>
         <p class="detail">Cinematic dark design, chef stories, signature dishes with prices, and a reservation flow built for phones first. The kind of site that fills tables on a Friday.</p>
@@ -628,7 +657,28 @@
 
     <article class="block rv">
       <div class="txt">
-        <div class="cat">№ 02 — Dental Studio · Cosmetic</div>
+        <div class="cat">№ 03 — Online Store · Premium Menswear</div>
+        <h3>Zarrar</h3>
+        <p class="pitch">A flagship menswear store concept where every product feels <em>tailored</em> — and buying takes moments, not minutes.</p>
+        <p class="detail">Fourteen complete pages in a bright ivory-and-gold theme: shop, collections, lookbook, size guide, wishlist, guest checkout with promo codes, and order tracking — built mobile-first with full-HD photography throughout.</p>
+        <div class="chips"><span>Cart &amp; Guest Checkout</span><span>Search &amp; Wishlist</span><span>14-Page Store Concept</span></div>
+        <div class="visit">
+          <a class="btn sm" href="https://zarrar.pages.dev/" target="_blank" rel="noopener">Visit Live Site</a>
+          <a class="arrow-btn sm" href="https://zarrar.pages.dev/" target="_blank" rel="noopener" aria-label="Visit the Zarrar live site"><span class="arr a">↗</span><span class="arr b">↗</span></a>
+          <a class="url" href="https://zarrar.pages.dev/" target="_blank" rel="noopener">zarrar.pages.dev</a>
+        </div>
+      </div>
+      <div class="vis vis-zarrar" aria-hidden="true">
+        <img src="images/zarrar-hero.webp" alt="" loading="lazy">
+        <div class="shade"></div>
+        <div class="frame"></div>
+        <div class="cap"><div class="nm">ZARRAR</div><div class="sub2">PREMIUM MENSWEAR — STORE CONCEPT</div></div>
+      </div>
+    </article>
+
+    <article class="block rv">
+      <div class="txt">
+        <div class="cat">№ 04 — Dental Studio · Cosmetic</div>
         <h3>Aveline</h3>
         <p class="pitch">A dental studio that feels like a <em>spa, not a surgery</em> — calm porcelain, deep pine, and prices written down in the open.</p>
         <p class="detail">Treatment pages with honest fees, a 0% finance panel with a worked example, before/after sliders patients can drag, and booking that respects nervous patients.</p>
@@ -650,66 +700,23 @@
     </article>
 
     <article class="block rv">
-      <div class="vis vis-alto" aria-hidden="true">
-        <div class="hd"><span class="live">● LIVE</span> &nbsp;WEEKLY OPS REVIEW — TUE 10:00 · 14 PEOPLE</div>
-        <div class="row"><div class="t"><b>DECISION · DEC-0914</b> &nbsp;Ship the new pricing page Thursday</div><div class="bar"><i style="width:100%"></i></div></div>
-        <div class="row"><div class="t"><b>ACTION · ACT-2210</b> &nbsp;Send revised vendor contract to Legal</div><div class="bar"><i style="width:64%"></i></div></div>
-        <div class="agent">◆ ALTO AGENT — TASK OPS-1187 CREATED ✓ · FOLLOW-UP DRAFTED ✓</div>
-        <div class="row"><div class="t"><b>REPORT</b> &nbsp;Friday exec summary — writing itself…</div><div class="bar"><i style="width:38%"></i></div></div>
-      </div>
       <div class="txt">
-        <div class="cat">№ 03 — SaaS · AI Product</div>
-        <h3>Alto</h3>
-        <p class="pitch">An AI chief-of-staff product page where the hero is the product <em>working live</em> — decisions captured, owners assigned, follow-ups chased.</p>
-        <p class="detail">A full product story in one page: live meeting UI, bento feature grid, honest metrics, pricing with a monthly/yearly toggle — the standard your SaaS deserves.</p>
-        <div class="chips"><span>Live Product Hero</span><span>Bento Feature Grid</span><span>Pricing Toggle</span></div>
+        <div class="cat">№ 05 — Gym · Athletic Club</div>
+        <h3>Forge</h3>
+        <p class="pitch">A gym that hits like a <em>heavy bag</em> — black, orange, and built to make members join before they visit.</p>
+        <p class="detail">Six complete pages: programs, coaches, membership plans, weekly timetable and a member login — with joining enquiries landing straight on WhatsApp.</p>
+        <div class="chips"><span>Membership Plans</span><span>Class Timetable</span><span>Member Login</span></div>
         <div class="visit">
-          <a class="btn sm" href="https://alto7.pages.dev/" target="_blank" rel="noopener">Visit Live Site</a>
-          <a class="arrow-btn sm" href="https://alto7.pages.dev/" target="_blank" rel="noopener" aria-label="Visit the Alto live site"><span class="arr a">↗</span><span class="arr b">↗</span></a>
-          <a class="url" href="https://alto7.pages.dev/" target="_blank" rel="noopener">alto7.pages.dev</a>
+          <a class="btn sm" href="https://forge7.pages.dev/" target="_blank" rel="noopener">Visit Live Site</a>
+          <a class="arrow-btn sm" href="https://forge7.pages.dev/" target="_blank" rel="noopener" aria-label="Visit the Forge live site"><span class="arr a">↗</span><span class="arr b">↗</span></a>
+          <a class="url" href="https://forge7.pages.dev/" target="_blank" rel="noopener">forge7.pages.dev</a>
         </div>
       </div>
-    </article>
-
-    <article class="block rv">
-      <div class="txt">
-        <div class="cat">№ 04 — Online Store · Premium Menswear</div>
-        <h3>Zarrar</h3>
-        <p class="pitch">A flagship menswear store concept where every product feels <em>tailored</em> — and buying takes moments, not minutes.</p>
-        <p class="detail">Fourteen complete pages in a bright ivory-and-gold theme: shop, collections, lookbook, size guide, wishlist, guest checkout with promo codes, and order tracking — built mobile-first with full-HD photography throughout.</p>
-        <div class="chips"><span>Cart &amp; Guest Checkout</span><span>Search &amp; Wishlist</span><span>14-Page Store Concept</span></div>
-        <div class="visit">
-          <a class="btn sm" href="https://zarrar.pages.dev/" target="_blank" rel="noopener">Visit Live Site</a>
-          <a class="arrow-btn sm" href="https://zarrar.pages.dev/" target="_blank" rel="noopener" aria-label="Visit the Zarrar live site"><span class="arr a">↗</span><span class="arr b">↗</span></a>
-          <a class="url" href="https://zarrar.pages.dev/" target="_blank" rel="noopener">zarrar.pages.dev</a>
-        </div>
-      </div>
-      <div class="vis vis-zarrar" aria-hidden="true">
-        <img src="images/zarrar-hero.webp" alt="" loading="lazy">
+      <div class="vis vis-forge" aria-hidden="true">
+        <img src="images/forge-hero.webp" alt="" loading="lazy">
         <div class="shade"></div>
         <div class="frame"></div>
-        <div class="cap"><div class="nm">ZARRAR</div><div class="sub2">PREMIUM MENSWEAR — STORE CONCEPT</div></div>
-      </div>
-    </article>
-
-    <article class="block rv">
-      <div class="vis vis-ark" aria-hidden="true">
-        <img src="images/ark-hero.jpg" alt="" loading="lazy">
-        <div class="shade"></div>
-        <div class="frame"></div>
-        <div class="cap"><div class="nm">ARK</div><div class="sub2">CONSTRUCTION — BUILT TO LAST</div></div>
-      </div>
-      <div class="txt">
-        <div class="cat">№ 05 — Construction · Residential &amp; Commercial</div>
-        <h3>Ark</h3>
-        <p class="pitch">A construction company presented like a <em>monument</em> — dark, calm, and impossible to mistake for a contractor's flyer.</p>
-        <p class="detail">Cinematic hero, film-grain texture, filterable project portfolio with lightbox galleries, per-square-foot service rates, and a quote form that lands straight on WhatsApp.</p>
-        <div class="chips"><span>Project Portfolio &amp; Lightbox</span><span>Rates per Sq Ft</span><span>WhatsApp Quote Form</span></div>
-        <div class="visit">
-          <a class="btn sm" href="https://ark07.pages.dev/" target="_blank" rel="noopener">Visit Live Site</a>
-          <a class="arrow-btn sm" href="https://ark07.pages.dev/" target="_blank" rel="noopener" aria-label="Visit the Ark live site"><span class="arr a">↗</span><span class="arr b">↗</span></a>
-          <a class="url" href="https://ark07.pages.dev/" target="_blank" rel="noopener">ark07.pages.dev</a>
-        </div>
+        <div class="cap"><div class="nm">FORGE</div><div class="sub2">ATHLETIC CLUB — TRAIN HARD</div></div>
       </div>
     </article>
 
