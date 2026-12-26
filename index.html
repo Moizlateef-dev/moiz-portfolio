@@ -226,6 +226,46 @@
   .next-strip .big{ font-family:var(--serif); font-size:22px; }
   .next-strip .big em{ color:var(--gold-hi); }
 
+  .vis-zarrar{ background:#F7F3EA; border:1px solid #D9CFB8; }
+  .vis-zarrar img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 10%; display:block; transition:transform .8s var(--ease); }
+  .block:hover .vis-zarrar img{ transform:scale(1.045); }
+  .vis-zarrar .shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,16,8,.02) 38%, rgba(20,16,8,.72) 100%); }
+  .vis-zarrar .frame{ position:absolute; inset:14px; border:1px solid rgba(233,207,143,.75); pointer-events:none; }
+  .vis-zarrar .cap{ position:absolute; left:0; right:0; bottom:24px; text-align:center; color:#F5EFE0; }
+  .vis-zarrar .nm{ font-family:var(--serif); font-size:42px; letter-spacing:12px; line-height:1; text-shadow:0 2px 18px rgba(0,0,0,.55); }
+  .vis-zarrar .sub2{ font-family:var(--mono); font-size:10px; letter-spacing:4px; color:var(--gold-hi); margin-top:7px; }
+
+  /* ================= CURRENCY TOGGLE ================= */
+  .currency-bar{ margin-top:26px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
+    border:1px solid var(--line-soft); padding:16px 18px; position:relative; overflow:hidden;
+    background:linear-gradient(120deg, rgba(198,161,91,.14), rgba(198,161,91,.03) 55%, rgba(198,161,91,.10)); }
+  .currency-bar::after{ content:""; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(105deg, transparent 42%, rgba(233,207,143,.14) 50%, transparent 58%);
+    background-size:260% 100%; background-position:125% 0; transition:background-position 1s ease; }
+  .currency-bar:hover::after{ background-position:-25% 0; }
+  .currency-label{ font-family:var(--mono); font-size:11px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; }
+  .currency-toggle{ display:flex; flex-wrap:wrap; gap:8px; position:relative; z-index:1; }
+  .currency-btn{ position:relative; overflow:hidden; isolation:isolate; border:1px solid var(--line-soft);
+    background:rgba(7,7,7,.72); color:var(--warm); padding:10px 16px; font-family:var(--mono);
+    font-size:12px; font-weight:700; letter-spacing:2px; transition:transform .3s var(--ease), color .3s ease, border-color .3s ease, box-shadow .3s ease; }
+  .currency-btn::before,.currency-btn::after{ content:""; position:absolute; left:0; width:100%; height:50.5%;
+    background:linear-gradient(90deg,var(--gold-deep),var(--gold-hi),var(--gold-deep)); z-index:-1;
+    transform:scaleY(0); transition:transform .38s var(--ease); }
+  .currency-btn::before{ top:0; transform-origin:top; }
+  .currency-btn::after{ bottom:0; transform-origin:bottom; }
+  .currency-btn:hover,.currency-btn:focus-visible{ color:#0A0906; border-color:var(--gold-hi);
+    transform:translateY(-3px) scale(1.04); box-shadow:0 12px 26px rgba(198,161,91,.28), 0 0 22px rgba(233,207,143,.22); outline:none; }
+  .currency-btn:hover::before,.currency-btn:hover::after,.currency-btn:focus-visible::before,.currency-btn:focus-visible::after{ transform:scaleY(1); }
+  .currency-btn:active{ transform:translateY(-1px) scale(.97); }
+  .currency-btn.sel{ background:linear-gradient(135deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep)); color:#0A0906;
+    border-color:var(--gold-hi); box-shadow:0 8px 24px rgba(198,161,91,.30), inset 0 1px 0 rgba(255,255,255,.55); }
+  .currency-note{ margin-left:auto; color:var(--muted); font-size:12.5px; position:relative; z-index:1; }
+  .price-flip{ display:inline-block; animation:priceFlip .45s var(--ease); }
+  @keyframes priceFlip{ 0%{ opacity:.15; transform:translateY(9px) scale(.96); filter:blur(2px); }
+    55%{ opacity:1; transform:translateY(-2px) scale(1.025); filter:blur(0); }
+    100%{ opacity:1; transform:none; } }
+  @media (max-width:640px){ .currency-note{ margin-left:0; } .currency-btn{ padding:9px 13px; } }
+
   /* ================= PRICING ================= */
   .plans{ margin-top:30px; display:flex; gap:22px; }
   .plan{ flex:1 1 0; min-width:0; text-align:left; background:var(--panel); border:1px solid var(--line); padding:26px 26px 24px; position:relative; display:flex; flex-direction:column; }
@@ -479,14 +519,14 @@
           <div class="ring2"></div>
           <svg viewBox="0 0 210 150" role="img" aria-label="One-Line ML logo — M and L drawn in a single stroke"><path d="M 25 118 L 25 32 L 62 82 L 99 32 L 99 118 L 148 118" fill="none" stroke="#C6A15B" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="172" cy="118" r="7.5" fill="#E9CF8F"/></svg>
           <span class="chip tr">REPLIES &lt; 24H</span>
-          <a class="chip bl" href="#work">3 LIVE DEMOS ↗</a>
+          <a class="chip bl" href="#work">4 LIVE DEMOS ↗</a>
         </div>
         <div class="medal-cap">THE ONE-LINE MARK — M + L, DRAWN IN A SINGLE STROKE</div>
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><div class="n">03</div><div class="t">Live Demo Websites</div></div>
-      <div class="stat"><div class="n">03</div><div class="t">Industries Covered</div></div>
+      <div class="stat"><div class="n">04</div><div class="t">Live Demo Websites</div></div>
+      <div class="stat"><div class="n">04</div><div class="t">Industries Covered</div></div>
       <div class="stat"><div class="n">&lt;24h</div><div class="t">Average Reply Time</div></div>
       <div class="stat"><div class="n">100%</div><div class="t">Custom Code — No Templates</div></div>
     </div>
@@ -510,7 +550,7 @@
           <li><span>◆</span>Contact form &amp; maps</li>
           <li><span>◆</span>Mobile-first design</li>
         </ul>
-        <div class="from">FROM &nbsp;<b>$199</b></div>
+        <div class="from">FROM &nbsp;<b data-price="starter">$199</b></div>
         <a class="go" href="#calculator" data-pkg="starter">Calculate Price <span class="arrow-btn"><span class="arr a">↗</span><span class="arr b">↗</span></span></a>
       </article>
       <article class="card rv">
@@ -523,7 +563,7 @@
           <li><span>◆</span>Secure card payments</li>
           <li><span>◆</span>Orders &amp; stock dashboard</li>
         </ul>
-        <div class="from">FROM &nbsp;<b>$799</b></div>
+        <div class="from">FROM &nbsp;<b data-price="ecommerce">$799</b></div>
         <a class="go" href="#calculator" data-pkg="ecommerce">Calculate Price <span class="arrow-btn"><span class="arr a">↗</span><span class="arr b">↗</span></span></a>
       </article>
       <article class="card rv">
@@ -548,7 +588,7 @@
     <div class="sechead rv">
       <div class="label">02 — Selected Work</div>
       <h2>Work That Sells <em>the meeting</em></h2>
-      <p class="note">Three complete concept builds — designed, written and launched by me. Open them: they are live, real websites, not screenshots.</p>
+      <p class="note">Four complete concept builds — designed, written and launched by me. Open them: they are live, real websites, not screenshots.</p>
     </div>
     <div class="sep" aria-hidden="true"><span class="line"></span><span class="dia sm"></span><span class="dia"></span><span class="dia sm"></span><span class="line"></span></div>
 
@@ -623,8 +663,29 @@
       </div>
     </article>
 
+    <article class="block rv">
+      <div class="txt">
+        <div class="cat">№ 04 — Online Store · Premium Menswear</div>
+        <h3>Zarrar</h3>
+        <p class="pitch">A flagship menswear store concept where every product feels <em>tailored</em> — and buying takes moments, not minutes.</p>
+        <p class="detail">Fourteen complete pages in a bright ivory-and-gold theme: shop, collections, lookbook, size guide, wishlist, guest checkout with promo codes, and order tracking — built mobile-first with full-HD photography throughout.</p>
+        <div class="chips"><span>Cart &amp; Guest Checkout</span><span>Search &amp; Wishlist</span><span>14-Page Store Concept</span></div>
+        <div class="visit">
+          <a class="btn sm" href="https://zarrar.pages.dev/" target="_blank" rel="noopener">Visit Live Site</a>
+          <a class="arrow-btn sm" href="https://zarrar.pages.dev/" target="_blank" rel="noopener" aria-label="Visit the Zarrar live site"><span class="arr a">↗</span><span class="arr b">↗</span></a>
+          <a class="url" href="https://zarrar.pages.dev/" target="_blank" rel="noopener">zarrar.pages.dev</a>
+        </div>
+      </div>
+      <div class="vis vis-zarrar" aria-hidden="true">
+        <img src="images/zarrar-hero.webp" alt="" loading="lazy">
+        <div class="shade"></div>
+        <div class="frame"></div>
+        <div class="cap"><div class="nm">ZARRAR</div><div class="sub2">PREMIUM MENSWEAR — STORE CONCEPT</div></div>
+      </div>
+    </article>
+
     <div class="next-strip rv">
-      <span class="big">Block № 04 is empty — <em>it has your business's name on it.</em></span>
+      <span class="big">Block № 05 is empty — <em>it has your business's name on it.</em></span>
       <a class="arrow-btn sm" href="#contact" aria-label="Start your project"><span class="arr a">↗</span><span class="arr b">↗</span></a>
     </div>
   </div>
@@ -639,10 +700,24 @@
       <p class="note">Fixed packages, agreed in writing before we start. No hourly billing, no surprise charges at the end.</p>
     </div>
 
+    <div class="currency-bar rv">
+      <span class="currency-label">Currency</span>
+      <div class="currency-toggle" role="group" aria-label="Choose pricing currency">
+        <button type="button" class="currency-btn sel" data-currency="USD" aria-pressed="true">USD</button>
+        <button type="button" class="currency-btn" data-currency="PKR" aria-pressed="false">PKR</button>
+        <button type="button" class="currency-btn" data-currency="AED" aria-pressed="false">AED</button>
+        <button type="button" class="currency-btn" data-currency="EUR" aria-pressed="false">EUR</button>
+        <button type="button" class="currency-btn" data-currency="GBP" aria-pressed="false">GBP</button>
+        <button type="button" class="currency-btn" data-currency="AUD" aria-pressed="false">AUD</button>
+        <button type="button" class="currency-btn" data-currency="INR" aria-pressed="false">INR</button>
+      </div>
+      <span class="currency-note">Select your currency — the prices below update instantly.</span>
+    </div>
+
     <div class="plans">
       <article class="plan rv">
         <div class="nm">Starter</div>
-        <div class="row1"><span class="price">$199</span> <span class="per">one-time · from</span></div>
+        <div class="row1"><span class="price" data-price="starter">$199</span> <span class="per">one-time · from</span></div>
         <ul>
           <li><span>◆</span>Up to 5 pages</li>
           <li><span>◆</span>Contact form &amp; maps</li>
@@ -654,7 +729,7 @@
       <article class="plan hot rv">
         <div class="tag">★ MOST POPULAR</div>
         <div class="nm">Business</div>
-        <div class="row1"><span class="price">$449</span> <span class="per">one-time · from</span></div>
+        <div class="row1"><span class="price" data-price="business">$449</span> <span class="per">one-time · from</span></div>
         <ul>
           <li><span>◆</span>Up to 10 pages</li>
           <li><span>◆</span>Booking &amp; WhatsApp built in</li>
@@ -665,7 +740,7 @@
       </article>
       <article class="plan rv">
         <div class="nm">E-Commerce</div>
-        <div class="row1"><span class="price">$799</span> <span class="per">one-time · from</span></div>
+        <div class="row1"><span class="price" data-price="ecommerce">$799</span> <span class="per">one-time · from</span></div>
         <ul>
           <li><span>◆</span>Full online store</li>
           <li><span>◆</span>Up to 100 products</li>
@@ -691,9 +766,9 @@
           <div class="grp">
             <h3>1 · Choose your package</h3>
             <div class="pkg-row" role="group" aria-label="Package">
-              <button type="button" class="pkg sel" data-pkgbtn="starter" aria-pressed="true"><span class="pn">Starter</span><div class="pp">$199</div><div class="pi">Up to 5 pages included</div></button>
-              <button type="button" class="pkg" data-pkgbtn="business" aria-pressed="false"><span class="pn">Business</span><div class="pp">$449</div><div class="pi">Up to 10 pages included</div></button>
-              <button type="button" class="pkg" data-pkgbtn="ecommerce" aria-pressed="false"><span class="pn">E-Commerce</span><div class="pp">From $799</div><div class="pi">Full online store</div></button>
+              <button type="button" class="pkg sel" data-pkgbtn="starter" aria-pressed="true"><span class="pn">Starter</span><div class="pp" data-price="starter">$199</div><div class="pi">Up to 5 pages included</div></button>
+              <button type="button" class="pkg" data-pkgbtn="business" aria-pressed="false"><span class="pn">Business</span><div class="pp" data-price="business">$449</div><div class="pi">Up to 10 pages included</div></button>
+              <button type="button" class="pkg" data-pkgbtn="ecommerce" aria-pressed="false"><span class="pn">E-Commerce</span><div class="pp">From <span data-price="ecommerce">$799</span></div><div class="pi">Full online store</div></button>
             </div>
           </div>
           <div class="grp">
@@ -978,37 +1053,68 @@ if (qaItems.length) faqSet(qaItems[0], true);
 
 /* ================= price calculator ================= */
 var PKGS = {
-  starter:   { name:'Starter',    price:199, pages:5,  from:false },
-  business:  { name:'Business',   price:449, pages:10, from:false },
-  ecommerce: { name:'E-Commerce', price:799, pages:10, from:true  }
+  starter:   { name:'Starter',    pages:5,  from:false },
+  business:  { name:'Business',   pages:10, from:false },
+  ecommerce: { name:'E-Commerce', pages:10, from:true  }
 };
 var ADDONS = [
-  { id:'booking',  name:'Online booking system',    price:79 },
-  { id:'gallery',  name:'Photo / video gallery',    price:39 },
-  { id:'copy',     name:'Professional copywriting', price:59 },
-  { id:'logo',     name:'Logo design / refresh',    price:49 },
-  { id:'lang',     name:'Second language version',  price:89 },
-  { id:'priority', name:'Priority delivery',        price:99 }
+  { id:'booking',  name:'Online booking system' },
+  { id:'gallery',  name:'Photo / video gallery' },
+  { id:'copy',     name:'Professional copywriting' },
+  { id:'logo',     name:'Logo design / refresh' },
+  { id:'lang',     name:'Second language version' },
+  { id:'priority', name:'Priority delivery' }
 ];
+/* Package prices are fixed per currency (approved 26 Dec 2026).
+   PKR uses local rates, not a dollar conversion. Add-on and extra-page
+   prices are rounded local equivalents of the USD figures. */
+var CURRENCIES = {
+  USD: { symbol:'$',   space:false, pkgs:{ starter:199,    business:449,    ecommerce:799 },
+         page:25,   addons:{ booking:79,   gallery:39,   copy:59,   logo:49,   lang:89,   priority:99 } },
+  PKR: { symbol:'Rs',  space:true,  pkgs:{ starter:35000,  business:65000,  ecommerce:110000 },
+         page:2500, addons:{ booking:8500, gallery:4500, copy:6500, logo:5500, lang:9500, priority:10500 } },
+  AED: { symbol:'AED', space:true,  pkgs:{ starter:730,    business:1650,   ecommerce:2930 },
+         page:40,   addons:{ booking:130,  gallery:65,   copy:95,   logo:80,   lang:145,  priority:160 } },
+  EUR: { symbol:'\u20AC', space:false, pkgs:{ starter:185, business:415,    ecommerce:740 },
+         page:25,   addons:{ booking:75,   gallery:35,   copy:55,   logo:45,   lang:80,   priority:90 } },
+  GBP: { symbol:'\u00A3', space:false, pkgs:{ starter:160, business:360,    ecommerce:640 },
+         page:20,   addons:{ booking:65,   gallery:30,   copy:45,   logo:40,   lang:70,   priority:80 } },
+  AUD: { symbol:'A$',  space:false, pkgs:{ starter:300,    business:680,    ecommerce:1210 },
+         page:40,   addons:{ booking:120,  gallery:60,   copy:90,   logo:75,   lang:135,  priority:150 } },
+  INR: { symbol:'\u20B9', space:false, pkgs:{ starter:16500, business:37500, ecommerce:66500 },
+         page:2000, addons:{ booking:6500, gallery:3200, copy:4900, logo:4000, lang:7400, priority:8200 } }
+};
+var curCode = 'USD';
+try {
+  var savedCur = window.localStorage.getItem('moiz-currency');
+  if (savedCur && CURRENCIES[savedCur]) curCode = savedCur;
+} catch (e) {}
+function cur(){ return CURRENCIES[curCode]; }
+function pkgPrice(key){ return cur().pkgs[key]; }
+function addonPrice(id){ return cur().addons[id]; }
 var INCLUDED = { starter:[], business:['booking','gallery'], ecommerce:['booking','gallery'] };
-var PAGE_PRICE = 25, MAX_EXTRA = 20;
+var MAX_EXTRA = 20;
 var calcPkg = 'starter', calcExtra = 0, calcAddons = {};
 
-function money(n){ return '$' + n; }
+function money(n){
+  var c = cur();
+  return c.symbol + (c.space ? ' ' : '') + n.toLocaleString('en-US');
+}
 function calcCompute(){
   var pkg = PKGS[calcPkg], inc = INCLUDED[calcPkg];
-  var lines = [ { label: pkg.name + ' package', val: money(pkg.price), inc:false } ];
-  var total = pkg.price;
+  var base = pkgPrice(calcPkg);
+  var lines = [ { label: pkg.name + ' package', val: money(base), inc:false } ];
+  var total = base;
   if (calcExtra > 0){
-    lines.push({ label:'Extra pages · ' + calcExtra + ' × $25', val: money(calcExtra * PAGE_PRICE), inc:false });
-    total += calcExtra * PAGE_PRICE;
+    lines.push({ label:'Extra pages \u00B7 ' + calcExtra + ' \u00D7 ' + money(cur().page), val: money(calcExtra * cur().page), inc:false });
+    total += calcExtra * cur().page;
   }
   ADDONS.forEach(function(ad){
     if (inc.indexOf(ad.id) !== -1){
       lines.push({ label: ad.name, val:'INCLUDED', inc:true });
     } else if (calcAddons[ad.id]){
-      lines.push({ label: ad.name, val: '+' + money(ad.price), inc:false });
-      total += ad.price;
+      lines.push({ label: ad.name, val: '+' + money(addonPrice(ad.id)), inc:false });
+      total += addonPrice(ad.id);
     }
   });
   return { lines: lines, total: total, from: pkg.from };
@@ -1022,13 +1128,13 @@ function calcRender(){
   });
   var cnt = $('pg-count'); if (cnt) cnt.textContent = String(calcExtra);
   var note = $('pg-note');
-  if (note) note.textContent = 'Pages beyond the ' + pkg.pages + ' included in ' + pkg.name + ' — $25 per extra page.';
+  if (note) note.textContent = 'Pages beyond the ' + pkg.pages + ' included in ' + pkg.name + ' \u2014 ' + money(cur().page) + ' per extra page.';
   ADDONS.forEach(function(ad){
     var input = $('ad-' + ad.id), row = $('row-' + ad.id), ap = $('ap-' + ad.id);
     var isInc = inc.indexOf(ad.id) !== -1;
     if (input){ input.checked = isInc || !!calcAddons[ad.id]; input.disabled = isInc; }
     if (row) row.classList.toggle('included', isInc);
-    if (ap) ap.textContent = isInc ? 'INCLUDED' : '+$' + ad.price;
+    if (ap) ap.textContent = isInc ? 'INCLUDED' : '+' + money(addonPrice(ad.id));
   });
   var r = calcCompute();
   var box = $('calc-lines');
@@ -1042,7 +1148,7 @@ function calcRender(){
   var tv = $('calc-total'); if (tv) tv.textContent = totalText;
   var wa = $('calc-wa');
   if (wa){
-    var msg = [ 'Hi Moiz, I used the price calculator on your website.', '' ];
+    var msg = [ 'Hi Moiz, I used the price calculator on your website.', 'Currency: ' + curCode, '' ];
     r.lines.forEach(function(l){ msg.push('• ' + l.label + ' — ' + l.val); });
     msg.push('');
     msg.push('Estimated total: ' + totalText);
@@ -1066,7 +1172,51 @@ ADDONS.forEach(function(ad){
   var input = $('ad-' + ad.id);
   if (input) input.addEventListener('change', function(){ calcToggleAddon(ad.id, input.checked); });
 });
-calcRender();
+
+/* ================= currency toggle ================= */
+function budgetOptions(){
+  var p = cur().pkgs;
+  return [ money(p.starter) + ' \u2013 ' + money(p.business),
+           money(p.business) + ' \u2013 ' + money(p.ecommerce),
+           money(p.ecommerce) + '+',
+           'Not sure yet' ];
+}
+function applyCurrency(animate){
+  document.querySelectorAll('[data-price]').forEach(function(el){
+    el.textContent = money(pkgPrice(el.getAttribute('data-price')));
+    if (animate){
+      el.classList.remove('price-flip');
+      void el.offsetWidth; /* restart the animation */
+      el.classList.add('price-flip');
+    }
+  });
+  document.querySelectorAll('[data-currency]').forEach(function(b){
+    var on = b.getAttribute('data-currency') === curCode;
+    b.classList.toggle('sel', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var budget = $('f-budget');
+  if (budget){
+    var keep = budget.selectedIndex;
+    var opts = budgetOptions();
+    for (var i = 0; i < budget.options.length && i < opts.length; i++){
+      budget.options[i].text = opts[i];
+      budget.options[i].value = opts[i];
+    }
+    budget.selectedIndex = keep;
+  }
+  calcRender();
+}
+function setCurrency(code){
+  if (!CURRENCIES[code]) return;
+  curCode = code;
+  try { window.localStorage.setItem('moiz-currency', code); } catch (e) {}
+  applyCurrency(true);
+}
+document.querySelectorAll('[data-currency]').forEach(function(b){
+  b.addEventListener('click', function(){ setCurrency(b.getAttribute('data-currency')); });
+});
+applyCurrency(false);
 
 /* ================= book a call ================= */
 var slotDay = 'Wednesday', slotTime = '14:00';
