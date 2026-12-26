@@ -812,7 +812,7 @@
   <div class="wrap">
     <div class="label rv">04 — How It Works</div>
     <div class="process">
-      <div class="step rv"><div class="n">01</div><h4>We Talk</h4><p>A free 15-min call or WhatsApp chat about your business.</p></div>
+      <div class="step rv"><div class="n">01</div><h4>We Talk</h4><p>A free consultation on WhatsApp chat about your business.</p></div>
       <div class="step rv"><div class="n">02</div><h4>I Design</h4><p>You see the design direction first — before any building.</p></div>
       <div class="step rv"><div class="n">03</div><h4>I Build</h4><p>The full site, custom-coded, with updates every day or two.</p></div>
       <div class="step rv"><div class="n">04</div><h4>You Launch</h4><p>Live on your own domain, in your name, with a handover.</p></div>
@@ -882,8 +882,8 @@
     <div class="label rv">07 — Start Yours</div>
     <div class="contact-flex">
       <div class="call-panel rv">
-        <h4>Book a Free 15-Min Call</h4>
-        <p class="cs">Pick a time in your timezone — about your business, not a sales pitch.</p>
+        <h4>Book a Free WhatsApp Chat</h4>
+        <p class="cs">Pick a time in your timezone for a WhatsApp chat — about your business, not a sales pitch.</p>
         <div class="cal">
           <div class="cap">Day</div>
           <button type="button" class="d" data-day="Monday" aria-pressed="false">MON</button><button type="button" class="d" data-day="Tuesday" aria-pressed="false">TUE</button><button type="button" class="d pick" data-day="Wednesday" aria-pressed="true">WED</button><button type="button" class="d" data-day="Thursday" aria-pressed="false">THU</button><button type="button" class="d" data-day="Friday" aria-pressed="false">FRI</button><button type="button" class="d" data-day="Saturday" aria-pressed="false">SAT</button>
@@ -1226,7 +1226,7 @@ document.querySelectorAll('[data-currency]').forEach(function(b){
 });
 applyCurrency(false);
 
-/* ================= book a call ================= */
+/* ================= book a WhatsApp chat ================= */
 var slotDay = 'Wednesday', slotTime = '14:00';
 function pickChip(sel, btn){
   document.querySelectorAll(sel).forEach(function(b){
@@ -1241,7 +1241,7 @@ document.querySelectorAll('[data-time]').forEach(function(b){
   b.addEventListener('click', function(){ slotTime = b.getAttribute('data-time'); pickChip('[data-time]', b); });
 });
 function bookConfirm(){
-  var line = "I'd like to book a free 15-min call — " + slotDay + ' at ' + slotTime + '.';
+  var line = "I'd like a free consultation on WhatsApp chat — " + slotDay + ' at ' + slotTime + '.';
   var ta = $('f-details');
   if (ta){
     var cur = ta.value || '';
@@ -1250,7 +1250,7 @@ function bookConfirm(){
     } else {
       var curLines = cur.split('\n'), bookingIdx = -1, i;
       for (i = 0; i < curLines.length; i++){
-        if (curLines[i].indexOf('book a free 15-min call') !== -1){ bookingIdx = i; break; }
+        if (curLines[i].indexOf('free consultation on WhatsApp chat') !== -1){ bookingIdx = i; break; }
       }
       if (bookingIdx !== -1){
         curLines[bookingIdx] = line; /* slot changed — replace the old booking line, keep everything else */
@@ -1271,7 +1271,7 @@ var bookBtn = $('book-confirm');
 if (bookBtn) bookBtn.addEventListener('click', bookConfirm);
 var detailsEl = $('f-details');
 if (detailsEl) detailsEl.addEventListener('input', function(){
-  if (detailsEl.value.indexOf('book a free 15-min call') === -1){
+  if (detailsEl.value.indexOf('free consultation on WhatsApp chat') === -1){
     var bst = $('book-status'); if (bst) bst.textContent = '';
   }
 });
