@@ -234,6 +234,14 @@
   .vis-zarrar .cap{ position:absolute; left:0; right:0; bottom:24px; text-align:center; color:#F5EFE0; }
   .vis-zarrar .nm{ font-family:var(--serif); font-size:42px; letter-spacing:12px; line-height:1; text-shadow:0 2px 18px rgba(0,0,0,.55); }
   .vis-zarrar .sub2{ font-family:var(--mono); font-size:10px; letter-spacing:4px; color:var(--gold-hi); margin-top:7px; }
+  .vis-ark{ background:#0B0B0C; border:1px solid #2A2A2D; }
+  .vis-ark img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; filter:grayscale(40%); transition:transform .8s var(--ease), filter .5s var(--ease); }
+  .block:hover .vis-ark img{ transform:scale(1.045); filter:grayscale(0%); }
+  .vis-ark .shade{ position:absolute; inset:0; background:linear-gradient(180deg, rgba(11,11,12,.05) 35%, rgba(11,11,12,.82) 100%); }
+  .vis-ark .frame{ position:absolute; inset:14px; border:1px solid rgba(201,162,39,.55); pointer-events:none; }
+  .vis-ark .cap{ position:absolute; left:0; right:0; bottom:24px; text-align:center; color:#F5F3EE; }
+  .vis-ark .nm{ font-family:var(--serif); font-size:46px; letter-spacing:16px; line-height:1; text-shadow:0 2px 18px rgba(0,0,0,.6); }
+  .vis-ark .sub2{ font-family:var(--mono); font-size:10px; letter-spacing:4px; color:#E0BA3D; margin-top:7px; }
 
   /* ================= CURRENCY TOGGLE ================= */
   .currency-bar{ margin-top:26px; display:flex; align-items:center; gap:18px; flex-wrap:wrap;
@@ -684,8 +692,29 @@
       </div>
     </article>
 
+    <article class="block rv">
+      <div class="vis vis-ark" aria-hidden="true">
+        <img src="images/ark-hero.jpg" alt="" loading="lazy">
+        <div class="shade"></div>
+        <div class="frame"></div>
+        <div class="cap"><div class="nm">ARK</div><div class="sub2">CONSTRUCTION — BUILT TO LAST</div></div>
+      </div>
+      <div class="txt">
+        <div class="cat">№ 05 — Construction · Residential &amp; Commercial</div>
+        <h3>Ark</h3>
+        <p class="pitch">A construction company presented like a <em>monument</em> — dark, calm, and impossible to mistake for a contractor's flyer.</p>
+        <p class="detail">Cinematic hero, film-grain texture, filterable project portfolio with lightbox galleries, per-square-foot service rates, and a quote form that lands straight on WhatsApp.</p>
+        <div class="chips"><span>Project Portfolio &amp; Lightbox</span><span>Rates per Sq Ft</span><span>WhatsApp Quote Form</span></div>
+        <div class="visit">
+          <a class="btn sm" href="https://ark07.pages.dev/" target="_blank" rel="noopener">Visit Live Site</a>
+          <a class="arrow-btn sm" href="https://ark07.pages.dev/" target="_blank" rel="noopener" aria-label="Visit the Ark live site"><span class="arr a">↗</span><span class="arr b">↗</span></a>
+          <a class="url" href="https://ark07.pages.dev/" target="_blank" rel="noopener">ark07.pages.dev</a>
+        </div>
+      </div>
+    </article>
+
     <div class="next-strip rv">
-      <span class="big">Block № 05 is empty — <em>it has your business's name on it.</em></span>
+      <span class="big">Block № 06 is empty — <em>it has your business's name on it.</em></span>
       <a class="arrow-btn sm" href="#contact" aria-label="Start your project"><span class="arr a">↗</span><span class="arr b">↗</span></a>
     </div>
   </div>
