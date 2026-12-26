@@ -512,7 +512,7 @@
           <a class="arrow-btn" href="#work" aria-label="See the work"><span class="arr a">↗</span><span class="arr b">↗</span></a>
           <a class="txtlink" href="#work">See the work ↓</a>
         </div>
-        <div class="badge"><span class="dot"></span>AVAILABLE FOR NEW PROJECTS — <b>NOW BOOKING DECEMBER 2026</b></div>
+        <div class="badge"><span class="dot"></span>AVAILABLE FOR NEW PROJECTS — <b id="booking-month">NOW BOOKING DECEMBER 2026</b></div>
       </div>
       <div class="right">
         <div class="medal">
@@ -989,6 +989,14 @@ if (loaderEl) loaderEl.addEventListener('click', hideLoader); /* skip on click *
 
 /* ================= footer year ================= */
 var yrEl = $('yr'); if (yrEl) yrEl.textContent = new Date().getFullYear();
+
+/* ================= hero booking month (auto-updates) ================= */
+var bookingEl = $('booking-month');
+if (bookingEl){
+  var bookingNow = new Date();
+  var bookingMonths = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  bookingEl.textContent = 'NOW BOOKING ' + bookingMonths[bookingNow.getMonth()] + ' ' + bookingNow.getFullYear();
+}
 
 /* ================= mobile nav ================= */
 var burger = $('burger'), mainnav = $('mainnav');
